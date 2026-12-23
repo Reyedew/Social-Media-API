@@ -9,12 +9,11 @@ import {
 } from "../controllers/userController.js";
 import { authenticate } from "../auth.js";
 import { validateId } from "../middleware.js";
-import { validateUpdateUser, validatePagination } from "../middleware.js";
+import { validateUpdateUser, validatePagination,validateSearch } from "../middleware.js";
 
 const router = express.Router();
 
-router.get("/", validatePagination, getAllUsers);
-
+router.get("/", validatePagination, validateSearch, getAllUsers);
 router.get("/me", authenticate, getMe);
 router.patch("/me", authenticate, validateUpdateUser, updateUser);
 router.delete("/me", authenticate, deleteUser);
